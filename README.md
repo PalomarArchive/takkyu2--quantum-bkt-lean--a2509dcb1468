@@ -101,7 +101,10 @@ exponential decay with $G_L(x) \le 2\beta^{-1} \cdot 2^{-R(x)}$ and
 $U_L \le 16 L^2 \cdot 2^{-L}$ whenever $0 < \beta \le 1 / [1024(10^8 + \nu)]$, and
 algebraic lower bounds $G_L(x) \ge (\nu / 9)(1 + R(x))^{-1/2048}$ with
 uniform stiffness $U_L \ge 3/10$ whenever $\beta \ge 1$, yielding transition
-endpoints $0 < u \le v \le 1$ beyond which neither regime extends.
+endpoints $0 < u \le v \le 1$ such that $(0, u)$ lies in the short-range
+regime, $(v, \infty)$ lies in the algebraic regime, every interval $[u, s)$
+with $s > u$ contains a non-short-range point, and every interval $(s, v]$ with
+$0 < s < v$ contains a non-algebraic point.
 
 **Order of limits.** Microscopic parameters—namely $(S, J)$ for quantum XY, or
 $(t = 1, U_{\mathrm{int}} = 2, \nu)$ for Bose–Hubbard—and inverse temperature
@@ -156,7 +159,7 @@ $m = 391$.
 | [Seam twist and response](Challenge.lean#L55) | `cross i a` equals $+1$ (or $-1$) on arcs crossing the periodic seam along axis $i$ in the positive (or negative) direction and $0$ elsewhere. `twistedH` multiplies each arc by $e^{i\theta\thinspace\mathrm{cross}}$, `D` is $1 - Z_L(\pi/2)/Z_L(0)$, and `U` is $-\partial_\theta^2 \log Z_L(\theta)\big\vert_{\theta = 0}$ (`thermal_response` proves true differentiability at $\theta = 0$, so `U` never invokes Lean's default value of `deriv`). |
 | [Threshold, mass, and phases](Challenge.lean#L72) | `alpha` is the unique solution of $[2(1 - \alpha)^2 - 1]^2 = \alpha(1 - \alpha)^2$ in $(7/40, 9/50)$. `mass` is the supremum of $N^{-1} \log(\alpha / D_N)$ over even side lengths $N = 2k + 4$. `massivePhase` requires $\mu > 0$, exponential decay at every $0 < r < \mu$, and $U_L \to 0$; `criticalPhase` requires $\mu = 0$ and `algebraic` (lower bound $c(1 + R)^{-8}$, upper bound $C(1 + R)^{-\eta}$, $U_L \ge 2/25$, and $O_L \to 0$). |
 | [Bose–Hubbard truncation and full Fock space](Challenge.lean#L181) | Inside `namespace QXY.Bose`, the index `m` is reused as the local occupation ceiling $m + 1$: `create` sends local occupation $q \mapsto q + 1$ with matrix element $\sqrt{q + 1}$, `well` applies $(n_x - \nu)^2$ (so repulsion is $2$, chemical potential is $2\nu - 1$, and $\nu^2$ is retained per site), and `grand`, `green`, and `angled` take `limUnder atTop` as $m \to \infty$ at fixed $(L, \nu, \beta, \theta)$. `Sector n k` collects all $k$-particle states, and `full_fock` proves both ceiling-limit convergence and exact `HasSum` over all $k \in \mathbb{N}$. |
-| [Transition endpoints](Challenge.lean#L100) | In quantum XY (`transition`), openness of the massive phase places both endpoints $u$ and $v$ inside `criticalPhase`, with $(0, u)$ massive, $[v, \infty)$ critical, and massive points arbitrarily close to $v$ from the left. In Bose–Hubbard (`BoseBKT`), $0 < u \le v \le 1$ satisfy `shortRange` on $(0, u)$ and `algebraicRange` on $(v, \infty)$, with non-`shortRange` points arbitrarily close to $u$ from the right and non-`algebraicRange` points arbitrarily close to $v$ from the left (without fixing membership at the endpoints themselves). |
+| [Transition endpoints](Challenge.lean#L100) | In quantum XY (`transition`), openness of the massive phase places both endpoints $u$ and $v$ inside `criticalPhase`, with $(0, u)$ massive, $[v, \infty)$ critical, and every interval $(s, v)$ ($0 < s < v$) containing a `massivePhase` point. In Bose–Hubbard (`BoseBKT`), $0 < u \le v \le 1$ satisfy `shortRange` on $(0, u)$ and `algebraicRange` on $(v, \infty)$, every interval $[u, s)$ with $s > u$ contains a non-`shortRange` point, and every interval $(s, v]$ with $0 < s < v$ contains a non-`algebraicRange` point (permitting the endpoints $u$ and $v$ themselves as witnesses, without fixing endpoint membership). |
 
 ## How the proof works
 

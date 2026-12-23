@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QXY.model_faithfulness",
+    "QXY.thermal_response",
+    "QXY.mass_criterion",
+    "QXY.all_spin_dichotomy",
+    "QXY.power_law",
+    "QXY.high_temperature",
+    "QXY.bkt_transition",
+    "QXY.full_fock",
+    "QXY.bose_response",
+    "QXY.bose_power_law",
+    "QXY.bose_bkt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
